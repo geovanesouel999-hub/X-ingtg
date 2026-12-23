@@ -1,0 +1,2 @@
+export const MODULES=Object.freeze([{name:"interface",version:"1.0.0",purpose:"Entrada e apresentação de mensagens."},{name:"memory",version:"1.0.0",purpose:"Armazenamento local explícito no navegador."},{name:"reasoner",version:"1.0.0",purpose:"Interpretação simples por regras e recuperação de notas."},{name:"development-bridge",version:"1.0.0",purpose:"Diagnóstico e propostas sem alterar arquivos automaticamente."}]);
+export function inspectModules(){return MODULES.map(module=>({...module,status:"loaded"}))}
