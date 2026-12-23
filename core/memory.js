@@ -1,0 +1,5 @@
+const KEY="x-ingtg.memory.v1";
+export function readMemory(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(value)?value:[]}catch{return []}}
+export function addMemory(text){const clean=String(text||"").trim();if(!clean)throw new Error("A informação está vazia.");const items=readMemory();const item={id:globalThis.crypto?.randomUUID?.()||String(Date.now()),text:clean,createdAt:new Date().toISOString()};items.unshift(item);localStorage.setItem(KEY,JSON.stringify(items));return item}
+export function searchMemory(query){const words=String(query||"").toLocaleLowerCase("pt-BR").split(/\s+/).filter(w=>w.length>2);if(!words.length)return [];return readMemory().map(item=>({...item,score:words.reduce((n,w)=>n+(item.text.toLocaleLowerCase("pt-BR").includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,8)}
+export function exportMemory(){return JSON.stringify({schema:"x-ingtg.memory.v1",exportedAt:new Date().toISOString(),items:readMemory()},null,2)}
